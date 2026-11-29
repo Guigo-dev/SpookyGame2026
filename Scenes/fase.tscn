@@ -1711,11 +1711,20 @@ texture = ExtResource("4_mvxks")
 [node name="Porta_saguao-sala_1" parent="." unique_id=2099430038 instance=ExtResource("5_1tvu4")]
 position = Vector2(-141, -64)
 
+[node name="LightPosition" type="Marker2D" parent="Porta_saguao-sala_1" unique_id=796191882]
+position = Vector2(8, 16)
+
 [node name="Porta_saguao-sala_2" parent="." unique_id=123611604 instance=ExtResource("5_1tvu4")]
 position = Vector2(-142, 128)
 
+[node name="LightPosition" type="Marker2D" parent="Porta_saguao-sala_2" unique_id=574148497]
+position = Vector2(7, 15)
+
 [node name="PortaBanheiro" parent="." unique_id=2099543272 instance=ExtResource("5_1tvu4")]
 position = Vector2(-513, -416)
+
+[node name="LightPosition" type="Marker2D" parent="PortaBanheiro" unique_id=1242510577]
+position = Vector2(7, 15)
 
 [node name="LivingRoom" type="Area2D" parent="." unique_id=1151135563]
 position = Vector2(-537, 29)
@@ -1742,12 +1751,15 @@ label = NodePath("../../Dialogue/Control/PanelContainer/RichTextLabel")
 control = NodePath("../../Dialogue/Control")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Livro" unique_id=302414518]
-position = Vector2(1.4643555, 14.874237)
+position = Vector2(1.4643555, 14.874207)
 shape = SubResource("RectangleShape2D_5hdi5")
 
 [node name="ReadingSound" type="AudioStreamPlayer" parent="LivingRoom/Livro" unique_id=1827030818]
 stream = ExtResource("18_eymn4")
 bus = &"SFX"
+
+[node name="LightPosition" type="Marker2D" parent="LivingRoom/Livro" unique_id=192289679]
+position = Vector2(11.7146, 14.874176)
 
 [node name="LivroSecreto" type="Area2D" parent="LivingRoom" unique_id=982913092 node_paths=PackedStringArray("label", "control")]
 visible = false
@@ -1766,6 +1778,8 @@ disabled = true
 texture = ExtResource("8_h6vqe")
 region_enabled = true
 region_rect = Rect2(362, 276, 13, 8)
+
+[node name="LightPosition" type="Marker2D" parent="LivingRoom/LivroSecreto" unique_id=631047352]
 
 [node name="Kitchen" type="Area2D" parent="." unique_id=715548985]
 position = Vector2(-519, -515)
@@ -1810,6 +1824,8 @@ max_distance = 300.0
 stream = SubResource("AudioStreamWAV_s7ra4")
 volume_db = -10.0
 
+[node name="LightPosition" type="Marker2D" parent="Kitchen/Food" unique_id=914440198]
+
 [node name="Espelho" type="Area2D" parent="Kitchen" unique_id=1511550522 node_paths=PackedStringArray("label", "control")]
 position = Vector2(214, 13)
 scale = Vector2(0.34146494, 0.20169163)
@@ -1821,6 +1837,9 @@ control = NodePath("../../Dialogue/Control")
 position = Vector2(1.4644775, 27.269531)
 shape = SubResource("RectangleShape2D_ox1qk")
 
+[node name="LightPosition" type="Marker2D" parent="Kitchen/Espelho" unique_id=754940730]
+position = Vector2(2.9285889, 4.958252)
+
 [node name="Espelho2" type="Area2D" parent="Kitchen" unique_id=1383299069 node_paths=PackedStringArray("label", "control")]
 position = Vector2(279, 13)
 scale = Vector2(0.34146494, 0.20169163)
@@ -1831,6 +1850,9 @@ control = NodePath("../../Dialogue/Control")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kitchen/Espelho2" unique_id=596038917]
 position = Vector2(1.4644775, 27.269531)
 shape = SubResource("RectangleShape2D_iss0w")
+
+[node name="LightPosition" type="Marker2D" parent="Kitchen/Espelho2" unique_id=957475077]
+position = Vector2(6.1035156e-05, 4.958252)
 
 [node name="DiningRoom" type="Area2D" parent="." unique_id=46779004]
 position = Vector2(443, 41)
@@ -1860,6 +1882,9 @@ control = NodePath("../../Dialogue/Control")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DiningRoom/Pintura" unique_id=1468030048]
 position = Vector2(-1, 6.5)
 shape = SubResource("RectangleShape2D_ftq5m")
+
+[node name="LightPosition" type="Marker2D" parent="DiningRoom/Pintura" unique_id=1303481148]
+position = Vector2(1, 3)
 
 [node name="Attic" type="Area2D" parent="." unique_id=1375245725]
 position = Vector2(-586, 1137)
@@ -1898,6 +1923,9 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/AtticCollectible" unique_id=837198558]
 position = Vector2(0, 3.25)
 shape = SubResource("RectangleShape2D_jlj7e")
+
+[node name="LightPosition" type="Marker2D" parent="Attic/AtticCollectible" unique_id=56119697]
+position = Vector2(1, 2)
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=1069010613]
 

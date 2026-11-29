@@ -50,6 +50,7 @@ func _ready() -> void:
 
 	wasd_blood.material.set_shader_parameter("reveal", 0.0)
 	flashlight_blood.material.set_shader_parameter("reveal", 0.0)
+	illuminate_interactables(self)
 
 func _process(delta: float) -> void:
 	if Global.animationIsPlaying:
@@ -425,3 +426,33 @@ func animate_blood() -> void:
 		2.0
 	)
 	$WasdBlood/PointLight2D.visible = true
+	
+func illuminate_interactables(node):
+	if node.has_method("interact"):
+		if node.name != "InteractionArea":
+			var light = PointLight2D.new()
+
+			var gradient = Gradient.new()
+			gradient.set_color(0, Color(1, 1, 1, 1))
+			gradient.set_color(1, Color(1, 1, 1, 0))
+
+			var texture = GradientTexture2D.new()
+			texture.gradient = gradient
+			texture.width = 128
+			texture.height = 128
+			texture.fill = GradientTexture2D.FILL_RADIAL
+			texture.fill_from = Vector2(0.5, 0.5)
+			texture.fill_to = Vector2(1.0, 0.5)
+
+			light.texture = texture
+			light.color = Color(1.0, 0.95, 0.8)
+			light.energy = 0.45
+			light.texture_scale = 0.8
+			light.shadow_enabled = false
+
+
+			if node.has_node("LightPosition"):
+				node.get_node("LightPosition").add_child(light)
+
+	for child in node.get_children():
+		illuminate_interactables(child)
