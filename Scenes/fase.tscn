@@ -1635,6 +1635,7 @@ DiningRoom = NodePath("DiningRoom")
 Kitchen = NodePath("Kitchen")
 ghostSpawner = NodePath("Path2D/PathFollow2D")
 attic = NodePath("Attic")
+playInitialCutseneFlag = true
 
 [node name="Chao" type="TileMapLayer" parent="." unique_id=628494821]
 z_index = -1
@@ -1660,7 +1661,7 @@ color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 
 [node name="Player" parent="." unique_id=3198480 node_paths=PackedStringArray("tilemap") instance=ExtResource("2_m2uwg")]
 texture_filter = 1
-position = Vector2(-419, 238)
+position = Vector2(1324, 31)
 scale = Vector2(-1, 1)
 tilemap = NodePath("../Chao")
 collectible = ExtResource("4_qgtny")
@@ -1958,7 +1959,7 @@ shape = SubResource("RectangleShape2D_2tml3")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Stairs/ParteDura" unique_id=1111932881]
 position = Vector2(-12, 16)
-polygon = PackedVector2Array(92, -41, 92, -105, -67, 17, 93, -112, 108, -119, 106, 65, -49, 64)
+polygon = PackedVector2Array(92, -41, 92, -105, -67, 17, 93, -112, 108, -119, 106, 65, -68, 65, -47, 62)
 
 [node name="Stairs2" type="StaticBody2D" parent="." unique_id=2071961717 node_paths=PackedStringArray("player", "stairs_goal", "attic_goal")]
 z_index = -1
@@ -1995,8 +1996,10 @@ bus = &"SFX"
 [node name="flashlight" type="AudioStreamPlayer" parent="AnimationPlayer" unique_id=1094180360]
 
 [node name="CameraCutscene" type="Camera2D" parent="AnimationPlayer" unique_id=1780858052]
-position = Vector2(384, 41)
+position = Vector2(1324, 31)
 enabled = false
+limit_left = 692
+limit_right = 1440
 editor_draw_limits = true
 
 [node name="LightsOnSound" type="AudioStreamPlayer" parent="." unique_id=2060577206]
@@ -2155,7 +2158,7 @@ centered = false
 offset = Vector2(-16, -32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PortaEntr" unique_id=641411782]
-position = Vector2(-1, 5)
+position = Vector2(-1, 50)
 shape = SubResource("RectangleShape2D_vcu7i")
 
 [node name="PortaEntr2" type="StaticBody2D" parent="." unique_id=1976544751]
@@ -2167,7 +2170,7 @@ centered = false
 offset = Vector2(-16, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PortaEntr2" unique_id=390318928]
-position = Vector2(-8, 15)
+position = Vector2(-8, -50)
 shape = SubResource("RectangleShape2D_gufgi")
 
 [node name="OptionsLayer" type="CanvasLayer" parent="." unique_id=1588902475]
