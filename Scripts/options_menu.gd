@@ -16,14 +16,15 @@ func _process(delta: float) -> void:
 
 func _on_continue_button_pressed() -> void:
 	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	queue_free()
 
 
 func _on_sound_button_pressed() -> void:
-	pass # Replace with function body.
+	var soundOption = preload("res://Scenes/soundSettings.tscn").instantiate()
+	add_child(soundOption)
 
 
 func _on_back_menu_button_pressed() -> void:
-	print("Botão voltar ao menu pressionado")
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/Main_menu.tscn")
