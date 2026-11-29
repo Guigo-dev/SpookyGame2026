@@ -94,28 +94,37 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="CreditePanel" type="Panel" parent="." unique_id=423690448]
-layout_mode = 0
-offset_left = 216.0
-offset_top = 104.0
-offset_right = 256.0
-offset_bottom = 144.0
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=936106811]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreditePanel" type="Panel" parent="CenterContainer" unique_id=423690448]
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_lvhjc")
 
-[node name="PanelContainer" type="PanelContainer" parent="CreditePanel" unique_id=1108114610]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer/CreditePanel" unique_id=1108114610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 25)
 theme_override_styles/panel = SubResource("StyleBoxFlat_i7a4e")
 
-[node name="MarginContainer" type="MarginContainer" parent="CreditePanel/PanelContainer" unique_id=1114577099]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/CreditePanel/PanelContainer" unique_id=1114577099]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Credits" type="Label" parent="CreditePanel/PanelContainer/MarginContainer" unique_id=406652909]
+[node name="Credits" type="Label" parent="CenterContainer/CreditePanel/PanelContainer/MarginContainer" unique_id=406652909]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_y2sro")
 theme_override_font_sizes/font_size = 22
@@ -126,27 +135,28 @@ Main-menu arte   -      Nanamizu
       SFX              -    Diego Wandal
     Música           -   Diego Wandal"
 
-[node name="TilePanel" type="Panel" parent="." unique_id=691401529]
-layout_mode = 0
-offset_left = 223.0
-offset_top = 32.0
-offset_right = 263.0
-offset_bottom = 72.0
+[node name="TilePanel" type="Panel" parent="CenterContainer" unique_id=691401529]
+layout_mode = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="TilePanel" unique_id=718782096]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer/TilePanel" unique_id=718782096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -125)
 theme_override_styles/panel = SubResource("StyleBoxFlat_5hdi5")
 
-[node name="MarginContainer" type="MarginContainer" parent="TilePanel/PanelContainer" unique_id=1608260390]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/TilePanel/PanelContainer" unique_id=1608260390]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Title" type="Label" parent="TilePanel/PanelContainer/MarginContainer" unique_id=986207353]
+[node name="Title" type="Label" parent="CenterContainer/TilePanel/PanelContainer/MarginContainer" unique_id=986207353]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_y2sro")
 theme_override_font_sizes/font_size = 24

@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var flashlight: PointLight2D = $Flashlight
 @onready var interaction_area: Area2D = $InteractionArea
+@export var tilemap : TileMapLayer
 @export var collectible: PackedScene
 @export var audioStream: AudioStreamPlayer
 @export var sprite_2d: AnimatedSprite2D
@@ -10,8 +11,11 @@ extends CharacterBody2D
 @export var spider_fear_per_spider: int = 2
 @export var spider_fear_max: int = 10
 @export var spider_fear_interval: float = 1.0
+@export var normal_step_sound: AudioStream
+@export var madeira_step_sound: AudioStream
+@export var larva_step_sound: AudioStream
 
-
+var first_damage := false
 var spider_fear_timer: float = 0.0
 var footstep_timer: float = 0.0
 const FOOTSTEP_INTERVAL: float = 0.20
@@ -48,7 +52,20 @@ func _input(event):
 func _physics_process(delta: float) -> void:
 	if Global.animationIsPlaying:
 		return
-	
+	var pos_tile = tilemap.local_to_map(tilemap.to_local(global_position))
+
+	var dados = tilemap.get_cell_tile_data(pos_tile)
+
+	if dados != null:
+		var tipo = dados.get_custom_data("tipo")
+		if tipo == "normal" and audioStream.stream != normal_step_sound:
+			print(tipo)
+			audioStream.stream = normal_step_sound
+		elif tipo == "madeira" and audioStream.stream != madeira_step_sound:
+			audioStream.stream = madeira_step_sound
+		elif tipo == "larva" and audioStream.stream != larva_step_sound:
+			audioStream.stream = larva_step_sound
+		
 	var is_in_attic: bool = Global.actualRoom == "Attic"
 	if was_in_attic and not is_in_attic:
 		if fearAmount >= 120:

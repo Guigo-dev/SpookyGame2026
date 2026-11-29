@@ -10,6 +10,7 @@ var ChanllengsCounter := 0
 var hasBeenAttic := false
 var visitedAttic: bool = false
 var onMainMenu := false
+var fearTutorialScene = preload("res://Scenes/FearTutorial.tscn")
 
 var mapsCamLimits := {
 	"DiningRoom": [-140,-186,704,256], #Left,Top,Right,Bottom

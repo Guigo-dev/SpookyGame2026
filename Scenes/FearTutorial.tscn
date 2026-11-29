@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://8i32fa6jknei"]
+
+[ext_resource type="Script" uid="uid://38ag1rfnn0gr" path="res://Scripts/fear_tutorial.gd" id="1_at5sa"]
+[ext_resource type="FontFile" uid="uid://j0ga7np2uahp" path="res://Fonts/GhoulFriAOE.ttf" id="1_hwmuq"]
+[ext_resource type="VideoStream" uid="uid://dvfcnb7xsxlcp" path="res://tutorialVideo.ogv" id="2_o0bdd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_at5sa"]
+bg_color = Color(0.5372549, 0.3882353, 0.29411766, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8784314, 0.5921569, 0.34117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l470n"]
+bg_color = Color(0.5372549, 0.3882353, 0.29411766, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8784314, 0.5921569, 0.34117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u165u"]
+bg_color = Color(0.39438936, 0.27755406, 0.20351017, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.58920413, 0.36651415, 0.15970644, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[node name="Control" type="Control" unique_id=23250160]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_at5sa")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=162284062]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 148.0
+offset_top = 84.0
+offset_right = -132.88889
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(320, 0)
+ratio = 1.7778
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="AspectRatioContainer" unique_id=1505225152]
+layout_mode = 2
+stream = ExtResource("2_o0bdd")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Label" type="Label" parent="." unique_id=1781998319]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 24.0
+offset_right = 521.0
+offset_bottom = 69.0
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_hwmuq")
+text = "Seu medo aumenta quando está no escuro ou encosta em um fantasma
+E diminui quando está perto de uma luz ou dentro de uma sala iluminada"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1912612011]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 286.0
+offset_right = 555.0
+offset_bottom = 331.0
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_hwmuq")
+text = "Quanto mais escuro estiver sua tela, maior o seu medo, se a tela ficar 100%
+Preta, voce morrera no próximo dano que levar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=172230567]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = 80.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("1_hwmuq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_at5sa")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l470n")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u165u")
+text = "Continuar"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -7,10 +7,14 @@ extends Area2D
 @export var strangeMaterial : Material
 @export var dmgSound: AudioStream
 @export var deathSound: AudioStream
+@export var noisesSound: AudioStreamPlayer2D
+
 
 var soundPosition := 0.0
 var flashlighTime := 0.0
 var isInFlashlight := false
+var noisesCooldown := 0.0
+var noisesCooldowncap := 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,12 +34,21 @@ func _process(delta: float) -> void:
 		flashlighTime += delta
 	if flashlighTime >= 2.4:
 		die()
+	noisesCooldown += delta
+	if noisesCooldown >= noisesCooldowncap and !isInFlashlight:
+		noisesCooldowncap = randi_range(3,10)
+		noisesCooldown = 0.0
+		noisesSound.play()
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.updateFearAmount(25)
 		body.playHurtSound()
+		if body.first_damage == false:
+			body.first_damage = true
+			var fearTutorial = Global.fearTutorialScene.instantiate()
+			$"../FearTutorialLayer".add_child(fearTutorial)
 		queue_free()
 
 
@@ -81,6 +94,7 @@ func playSound(type:String):
 		$HurtSound.stop()
 
 func die():
+	Global.ghostsQtd -= 1
 	if $DeathSound.playing == true:
 		return
 	

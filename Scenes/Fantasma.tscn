@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dt6qnexlbkjak" path="res://Sprites/Images/ghost.png" id="3_fgvhg"]
 [ext_resource type="AudioStream" uid="uid://ccmopxuyh28f1" path="res://soundtrack/SFX/holloween_sfx_enemydmg.wav" id="4_2rt8g"]
 [ext_resource type="AudioStream" uid="uid://d2w3pg4ud7slx" path="res://soundtrack/SFX/holloween_sfx_ghostdeath.wav" id="4_r35wl"]
+[ext_resource type="AudioStream" uid="uid://bf3g6lp2h6ndh" path="res://soundtrack/SFX/holloween_sfx_ghostnoise1.wav" id="6_d8xur"]
+[ext_resource type="AudioStream" uid="uid://bsuf4a4v02s37" path="res://soundtrack/SFX/holloween_sfx_ghostnoise2.wav" id="7_21i3w"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fgvhg"]
 light_mode = 2
@@ -37,7 +39,14 @@ shader_parameter/light_influence = 1.0
 radius = 11.0
 height = 32.0
 
-[node name="Fantasma" type="Area2D" unique_id=106913001]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bspbu"]
+playback_mode = 1
+random_pitch = 1.0594631
+streams_count = 2
+stream_0/stream = ExtResource("6_d8xur")
+stream_1/stream = ExtResource("7_21i3w")
+
+[node name="Fantasma" type="Area2D" unique_id=106913001 node_paths=PackedStringArray("noisesSound")]
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("1_knpbk")
@@ -46,6 +55,7 @@ invMaterial = SubResource("CanvasItemMaterial_fgvhg")
 strangeMaterial = SubResource("ShaderMaterial_o8er2")
 dmgSound = ExtResource("4_2rt8g")
 deathSound = ExtResource("4_r35wl")
+noisesSound = NodePath("NoisesSound")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1884011833]
 material = SubResource("ShaderMaterial_fgvhg")
@@ -60,6 +70,11 @@ max_distance = 400.0
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=1739068714]
 stream = ExtResource("4_r35wl")
+
+[node name="NoisesSound" type="AudioStreamPlayer2D" parent="." unique_id=626140088]
+stream = SubResource("AudioStreamRandomizer_bspbu")
+max_distance = 500.0
+bus = &"SFX"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

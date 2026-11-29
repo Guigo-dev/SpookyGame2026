@@ -45,18 +45,17 @@ func _ready() -> void:
 	randomize()
 	if playInitialCutseneFlag:
 		PlayInitialCutscene()
-	#animacao tutorial
 	wasd_blood.material = wasd_blood.material.duplicate()
 	flashlight_blood.material = flashlight_blood.material.duplicate()
 
 	wasd_blood.material.set_shader_parameter("reveal", 0.0)
 	flashlight_blood.material.set_shader_parameter("reveal", 0.0)
-	await $AnimationPlayer.current_animation_length
-	animate_blood()
 
 func _process(delta: float) -> void:
 	if Global.animationIsPlaying:
 		return
+	#animacao tutorial
+	animate_blood()
 	#deixa musica em loop
 	if $AmbienceSound.playing == false and $CutscneAmbienceSound.playing == false:
 		$AmbienceSound.play()
@@ -94,6 +93,7 @@ func _process(delta: float) -> void:
 	
 
 func spawnGhost() -> void:
+	Global.ghostsQtd += 1
 	var ghostInstance = ghostScene.instantiate()
 	add_child(ghostInstance)
 	ghostInstance.global_position = $Path2D/PathFollow2D.global_position
@@ -424,3 +424,4 @@ func animate_blood() -> void:
 		1.0,
 		2.0
 	)
+	$WasdBlood/PointLight2D.visible = true
