@@ -169,7 +169,7 @@ func _physics_process(delta: float) -> void:
 	
 	#medo constante
 	fear_cd += delta
-	if fear_cd >= 2.0:
+	if fear_cd >= 2.0 and fearAmount < 100:
 		fear_cd = 0.0
 		updateFearAmount(1)
 	
