@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	
 	if isInFlashlight:
 		flashlighTime += delta
-		var damage = pow(flashlighTime / 2.4, 5.0)
+		var damage = pow(flashlighTime / 2.4, 2.0)
 		damage = damage * damage
 		$Sprite2D.material.set_shader_parameter("brightness", 1.0 + damage * 9)
 		$Sprite2D.material.set_shader_parameter("saturation", 1.0 - damage)
