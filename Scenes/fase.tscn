@@ -1823,6 +1823,7 @@ max_distance = 300.0
 [node name="EatSound" type="AudioStreamPlayer" parent="Kitchen/Food" unique_id=668145471]
 stream = SubResource("AudioStreamWAV_s7ra4")
 volume_db = -10.0
+bus = &"SFX"
 
 [node name="LightPosition" type="Marker2D" parent="Kitchen/Food" unique_id=914440198]
 
@@ -2028,10 +2029,12 @@ editor_draw_limits = true
 
 [node name="LightsOnSound" type="AudioStreamPlayer" parent="." unique_id=2060577206]
 stream = ExtResource("41_7semi")
+bus = &"SFX"
 
 [node name="HeartbeatSound" type="AudioStreamPlayer" parent="." unique_id=1257953609]
 stream = SubResource("AudioStreamWAV_0ctqs")
 volume_db = -10.0
+bus = &"SFX"
 
 [node name="EndGameTrigger" type="Area2D" parent="." unique_id=1642730605]
 position = Vector2(713, 35)

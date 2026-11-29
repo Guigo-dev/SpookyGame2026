@@ -43,6 +43,9 @@ func _input(event):
 		return
 	if event.is_action_pressed("flashlight"):
 		flashlight.enabled = !flashlight.enabled
+		$Flashlight/Area2D/CollisionPolygon2D.disabled = !flashlight.enabled
+		$Flashlight/Area2D/CollisionPolygon2D.visible = flashlight.enabled
+		print($Flashlight/Area2D/CollisionPolygon2D.disabled)
 		flashlight.playSound()
 	if event.is_action_pressed("interact"): 
 		interaction_area.interact()

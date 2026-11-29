@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://kcvj03uad8mb"]
+
+[ext_resource type="Script" uid="uid://bb3f7ie3i4ll1" path="res://Scripts/sound_settings.gd" id="1_h726m"]
+[ext_resource type="FontFile" uid="uid://j0ga7np2uahp" path="res://Fonts/GhoulFriAOE.ttf" id="1_xl673"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xl673"]
+bg_color = Color(0.5372549, 0.3882353, 0.29411766, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8784314, 0.5921569, 0.34117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h726m"]
+bg_color = Color(0.5372549, 0.3882353, 0.29411766, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8784314, 0.5921569, 0.34117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vpoaf"]
+bg_color = Color(0.5372549, 0.3882353, 0.29411766, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8784314, 0.5921569, 0.34117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w2gpn"]
+bg_color = Color(0.39438936, 0.27755406, 0.20351017, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.58920413, 0.36651415, 0.15970644, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[node name="Control" type="Control" unique_id=425082891]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h726m")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1366862410]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=2109743025]
+custom_minimum_size = Vector2(320, 250)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xl673")
+
+[node name="BackButton" type="Button" parent="CenterContainer/Panel" unique_id=1660496487]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.14400001
+anchor_bottom = 0.124000005
+offset_left = 14.0
+offset_top = 9.0
+offset_right = 13.919998
+offset_bottom = 8.999998
+theme_override_fonts/font = ExtResource("1_xl673")
+theme_override_styles/normal = SubResource("StyleBoxFlat_h726m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vpoaf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w2gpn")
+text = "Voltar"
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/Panel" unique_id=312237455]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 89.0
+offset_right = 281.0
+offset_bottom = 160.0
+columns = 2
+
+[node name="GeralLabel" type="Label" parent="CenterContainer/Panel/GridContainer" unique_id=1819144792]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_xl673")
+text = "Geral"
+vertical_alignment = 1
+
+[node name="GeralSlider" type="HSlider" parent="CenterContainer/Panel/GridContainer" unique_id=1091329489]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="SoundtrackLabel" type="Label" parent="CenterContainer/Panel/GridContainer" unique_id=1305206895]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_xl673")
+text = "Música"
+vertical_alignment = 1
+
+[node name="SoundtrackSlider" type="HSlider" parent="CenterContainer/Panel/GridContainer" unique_id=838684584]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="CenterContainer/Panel/GridContainer" unique_id=749175741]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_xl673")
+text = "SFX"
+vertical_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="CenterContainer/Panel/GridContainer" unique_id=1838094999]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[connection signal="pressed" from="CenterContainer/Panel/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="value_changed" from="CenterContainer/Panel/GridContainer/GeralSlider" to="." method="_on_geral_slider_value_changed"]
+[connection signal="value_changed" from="CenterContainer/Panel/GridContainer/SoundtrackSlider" to="." method="_on_soundtrack_slider_value_changed"]
+[connection signal="value_changed" from="CenterContainer/Panel/GridContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
